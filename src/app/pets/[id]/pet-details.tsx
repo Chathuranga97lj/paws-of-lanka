@@ -9,6 +9,8 @@ import {
   PhoneIcon,
   PinIcon,
 } from "@/components/icons";
+import { submitAdoptionRequest } from "@/app/actions/adopt";
+import { AdoptionForm } from "@/components/AdoptionForm";
 import { PetCard } from "@/components/PetCard";
 import { getOtherPets, getPet } from "@/data/pets";
 
@@ -151,27 +153,36 @@ export async function PetDetails({ params }: Pick<PageProps<"/pets/[id]">, "para
 
       {/* Adopt */}
       <section id="adopt" className="mx-auto max-w-[1200px] scroll-mt-24 px-6 py-20">
-        <div className="reveal flex flex-wrap items-center gap-10 rounded-[32px] bg-forest px-8 py-12 text-white sm:px-14">
-          <div className="flex min-w-0 flex-[1.3_1_420px] flex-col gap-4">
+        <div className="flex flex-wrap items-start gap-10 rounded-[32px] bg-forest px-5 py-10 text-white sm:px-12 sm:py-14">
+          <div className="reveal flex min-w-0 flex-[1_1_320px] flex-col gap-6">
             <h2 className="m-0 font-display text-[clamp(30px,3.5vw,42px)] font-extrabold leading-[1.1] tracking-[-0.03em]">
               Ready to give {pet.name} a home?
             </h2>
             <p className="m-0 text-lg leading-relaxed text-[#d5e8e3]">
-              Call or WhatsApp us and mention {pet.name}. We’ll have a friendly chat, then
+              Send us a request and a volunteer will call you for a friendly chat, then
               arrange for you to meet {pronoun} at {pronoun === "him" ? "his" : "her"} foster
               home in {pet.location}. Adoption is free — we only ask for a loving, lifelong home.
             </p>
+            <ol className="m-0 flex list-none flex-col gap-3 p-0 text-[15px] text-[#d5e8e3]">
+              {["Send the form", "We call you within 2 days", `Visit ${pet.name}`, "Welcome home!"].map(
+                (step, i) => (
+                  <li key={step} className="flex items-center gap-3">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-marigold font-display font-bold text-[#3a2a05]">
+                      {i + 1}
+                    </span>
+                    {step}
+                  </li>
+                ),
+              )}
+            </ol>
+            {/* TODO: replace with the real number */}
+            <p className="m-0 flex items-center gap-2 text-[15px] text-[#9cc4bb]">
+              <PhoneIcon className="h-[18px] w-[18px]" />
+              Prefer to talk? Call or WhatsApp [YOUR PHONE]
+            </p>
           </div>
-          <div className="flex min-w-0 flex-[1_1_280px] flex-col gap-3">
-            {/* TODO: replace with the real number / an adoption request form */}
-            <a
-              href="#adopt"
-              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-marigold px-7 py-4 font-semibold text-[#3a2a05] no-underline transition-colors hover:bg-[#f8c868]"
-            >
-              <PhoneIcon className="h-5 w-5" />
-              Call or WhatsApp [YOUR PHONE]
-            </a>
-            <span className="text-center text-sm text-[#9cc4bb]">[YOUR EMAIL]</span>
+          <div className="min-w-0 flex-[1.6_1_480px]">
+            <AdoptionForm action={submitAdoptionRequest.bind(null, pet.id)} petName={pet.name} />
           </div>
         </div>
       </section>
