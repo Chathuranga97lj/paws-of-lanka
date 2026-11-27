@@ -12,7 +12,17 @@ const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
 });
 
+// Public address of the site, used for absolute URLs in link previews.
+// Set NEXT_PUBLIC_SITE_URL once you have a custom domain; on Vercel the
+// production URL is filled in automatically until then.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Paws of Lanka — Adopt a street puppy or kitten in Sri Lanka",
   description:
     "Paws of Lanka is a Sri Lankan non-profit that rescues street puppies and kittens and finds them loving forever homes. Adoption is always free.",
