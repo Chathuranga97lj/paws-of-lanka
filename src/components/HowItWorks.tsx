@@ -3,7 +3,7 @@ import { SectionHeading } from "./SectionHeading";
 const steps = [
   {
     title: "Find your match",
-    text: "Browse our puppies and kittens below and tap “I want to adopt” on the one that steals your heart.",
+    text: "Browse our puppies and kittens below and tap “Meet” on the one that steals your heart.",
   },
   {
     title: "Meet & greet",

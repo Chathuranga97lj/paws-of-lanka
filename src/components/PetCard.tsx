@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import type { Pet } from "@/data/pets";
 import { PinIcon } from "./icons";
@@ -29,7 +30,9 @@ export function PetCard({ pet }: { pet: Pet }) {
       <div className="flex flex-grow flex-col gap-3 px-5.5 pb-6 pt-5.5">
         <div className="flex items-baseline justify-between gap-3">
           <h3 className="m-0 font-display text-[26px] font-bold tracking-[-0.02em] text-ink">
-            {pet.name}
+            <Link href={`/pets/${pet.id}`} className="text-ink no-underline hover:text-forest">
+              {pet.name}
+            </Link>
           </h3>
           <span className="text-sm text-[#5a6764]">{pet.sex}</span>
         </div>
@@ -43,12 +46,12 @@ export function PetCard({ pet }: { pet: Pet }) {
           <PinIcon className="h-4 w-4" />
           {pet.location}
         </div>
-        <a
-          href="#help"
+        <Link
+          href={`/pets/${pet.id}`}
           className="mt-1 rounded-full bg-forest px-4.5 py-3.5 text-center text-[15px] font-semibold text-white no-underline transition-colors hover:bg-forest-dark"
         >
-          I want to adopt {pet.name}
-        </a>
+          Meet {pet.name}
+        </Link>
       </div>
     </article>
   );
