@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Paws of Lanka
 
-## Getting Started
+Website for **Paws of Lanka**, a Sri Lankan non-profit that rescues street puppies and kittens and finds them loving forever homes.
 
-First, run the development server:
+Built with [Next.js](https://nextjs.org) (App Router), TypeScript and Tailwind CSS.
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  app/            layout, page and global styles (theme colours + animations)
+  components/     page sections: SiteHeader, Hero, About, HowItWorks,
+                  PetGallery (client, with filter), PetCard, GetInvolved, SiteFooter
+  data/pets.ts    the pets shown in the gallery
+public/pets/      pet photos
+```
 
-## Learn More
+## Adding or editing pets
 
-To learn more about Next.js, take a look at the following resources:
+Add the photo to `public/pets/`, import it at the top of `src/data/pets.ts`, and add an entry to the `pets` array.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## To do before launch
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Replace the sample pets and Unsplash stock photos with the real rescues.
+- Fill in the placeholders: registration number, phone, email, address, social links.
+- Link the Foster / Donate / Report / Adopt buttons to real forms or pages.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Sample photos: [Unsplash](https://unsplash.com) (free licence).
