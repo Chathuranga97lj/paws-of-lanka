@@ -34,7 +34,18 @@ Add the photo to `public/pets/`, import it at the top of `src/data/pets.ts`, and
 
 - Replace the sample pets and Unsplash stock photos with the real rescues.
 - Fill in the contact placeholders: phone and email.
-- Choose an open-source licence (e.g. MIT) and add a `LICENSE` file.
 - Link the Foster and Report buttons to real forms.
 
-Sample photos: [Unsplash](https://unsplash.com) (free licence).
+## Contributing
+
+Paws of Lanka is free and open source, and contributions are welcome. Open an
+[issue](https://github.com/Chathuranga97lj/paws-of-lanka/issues) to report a bug or suggest
+an idea, or fork the repo and send a pull request.
+
+## License
+
+The code is released under the [MIT License](LICENSE) — you are free to use, change and
+share it, as long as the copyright notice is kept.
+
+The sample pet photos in `public/pets/` are not covered by the MIT License; they are from
+[Unsplash](https://unsplash.com) and are used under the [Unsplash License](https://unsplash.com/license).

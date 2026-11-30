@@ -30,7 +30,11 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-[#1e4740] px-6 py-4.5 text-center text-[13px] text-[#8fb0a8]">
-        Paws of Lanka · A free &amp; open-source project · Made with love in Sri Lanka · Pet
+        Paws of Lanka · Free &amp; open source under the{" "}
+        <a href={`${project.repoUrl}/blob/main/LICENSE`} className="text-[#8fb0a8] underline hover:text-white">
+          MIT License
+        </a>{" "}
+        · Made with love in Sri Lanka · Pet
         photos from{" "}
         <a href="https://unsplash.com" className="text-[#8fb0a8] underline hover:text-white">
           Unsplash
