@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Paws of Lanka — Adopt a street puppy or kitten in Sri Lanka",
   description:
-    "Paws of Lanka is a Sri Lankan non-profit that rescues street puppies and kittens and finds them loving forever homes. Adoption is always free.",
+    "Paws of Lanka is a free, open-source community platform helping street puppies and kittens in Sri Lanka find loving forever homes. No fees, no donations.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

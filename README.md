@@ -1,6 +1,8 @@
 # Paws of Lanka
 
-Website for **Paws of Lanka**, a Sri Lankan non-profit that rescues street puppies and kittens and finds them loving forever homes.
+**Paws of Lanka** is a free, open-source community platform that helps street puppies and kittens in Sri Lanka find loving forever homes. No fees, no donations — anyone can join and help.
+
+Built and maintained by [@Chathuranga97lj](https://github.com/Chathuranga97lj). Contributions are welcome: open an issue or a pull request.
 
 Built with [Next.js](https://nextjs.org) (App Router), TypeScript and Tailwind CSS.
 
@@ -31,7 +33,8 @@ Add the photo to `public/pets/`, import it at the top of `src/data/pets.ts`, and
 ## To do before launch
 
 - Replace the sample pets and Unsplash stock photos with the real rescues.
-- Fill in the placeholders: registration number, phone, email, address, social links.
-- Link the Foster / Donate / Report / Adopt buttons to real forms or pages.
+- Fill in the contact placeholders: phone and email.
+- Choose an open-source licence (e.g. MIT) and add a `LICENSE` file.
+- Link the Foster and Report buttons to real forms.
 
 Sample photos: [Unsplash](https://unsplash.com) (free licence).

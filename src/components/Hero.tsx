@@ -17,15 +17,15 @@ export function Hero() {
       <div className="enter flex min-w-0 flex-[1_1_480px] flex-col gap-6">
         <span className="inline-flex items-center gap-2 self-start rounded-full bg-butter px-3.5 py-2 text-sm font-semibold text-[#6b4a06]">
           <span className="h-2 w-2 rounded-full bg-[#d98e04]" />
-          Ayubowan · A Sri Lankan non-profit
+          Ayubowan · Free &amp; open to everyone
         </span>
         <h1 className="m-0 font-display text-[clamp(44px,6vw,76px)] font-extrabold leading-none tracking-[-0.035em] text-ink">
           Every street paw deserves a <span className="text-leaf">loving home.</span>
         </h1>
         <p className="m-0 max-w-[540px] text-[19px] leading-relaxed text-muted">
-          We rescue puppies and kittens from the streets of Sri Lanka, nurse them back to
-          health, vaccinate them, and match them with families who will love them for life.
-          Adoption is always free.
+          A free, community platform where anyone in Sri Lanka can help street puppies and
+          kittens find families who will love them for life. No fees, no donations — just
+          kind people looking out for them.
         </p>
         <div className="mt-2 flex flex-wrap gap-3.5">
           <a
@@ -39,7 +39,7 @@ export function Hero() {
             href="#help"
             className="rounded-full border-[1.5px] border-[#d9cfbd] bg-white px-7 py-4 font-semibold text-ink no-underline transition-colors hover:border-forest"
           >
-            Donate or foster
+            How you can help
           </a>
         </div>
         <ul className="mt-4 flex list-none flex-wrap gap-7 p-0 text-sm text-muted">
