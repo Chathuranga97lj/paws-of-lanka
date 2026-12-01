@@ -12,7 +12,7 @@ import {
 import { submitAdoptionRequest } from "@/app/actions/adopt";
 import { AdoptionForm } from "@/components/AdoptionForm";
 import { PetCard } from "@/components/PetCard";
-import { getOtherPets, getPet } from "@/data/pets";
+import { formatPhone, getOtherPets, getPet } from "@/data/pets";
 
 /** Everything on the pet page that depends on the URL. Rendered inside <Suspense>. */
 export async function PetDetails({ params }: Pick<PageProps<"/pets/[id]">, "params">) {
@@ -175,11 +175,21 @@ export async function PetDetails({ params }: Pick<PageProps<"/pets/[id]">, "para
                 ),
               )}
             </ol>
-            {/* TODO: replace with the real number */}
-            <p className="m-0 flex items-center gap-2 text-[15px] text-[#9cc4bb]">
-              <PhoneIcon className="h-[18px] w-[18px]" />
-              Prefer to talk? Call or WhatsApp [YOUR PHONE]
-            </p>
+            <div className="flex flex-col gap-1.5 rounded-2xl bg-white/10 px-5 py-4 text-[15px] text-[#d5e8e3]">
+              <span>
+                Prefer to talk? {pet.name} was posted by{" "}
+                <strong className="text-white">{pet.contact.name}</strong> ({pet.contact.role.toLowerCase()}, {pet.contact.area}).
+              </span>
+              <a
+                href={`tel:${pet.contact.phone}`}
+                className="inline-flex items-center gap-2 self-start font-semibold text-marigold hover:text-white"
+              >
+                <PhoneIcon className="h-[18px] w-[18px]" />
+                {formatPhone(pet.contact.phone)}
+                {pet.contact.whatsapp && <span className="font-normal text-[#9cc4bb]">· also on WhatsApp</span>}
+              </a>
+              <span className="text-sm text-[#9cc4bb]">Best time: {pet.contact.hours}</span>
+            </div>
           </div>
           <div className="min-w-0 flex-[1.6_1_480px]">
             <AdoptionForm action={submitAdoptionRequest.bind(null, pet.id)} petName={pet.name} />

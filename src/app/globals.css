@@ -61,7 +61,25 @@ body {
   scale: 1.06;
 }
 
+/* Keep the page behind an open popup from scrolling. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@keyframes pol-dialog-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pol-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .pet-dialog[open] { animation: pol-dialog-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .pet-dialog[open]::backdrop { animation: pol-fade-in 0.2s ease-out; }
+
   .enter { animation: pol-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   .enter-delay { animation-delay: 0.15s; }
 

@@ -28,11 +28,26 @@ export type Pet = {
   traits: string[];
   goodWith: { kids: boolean; dogs: boolean; cats: boolean };
   idealHome: string;
+  /** The person who posted this pet and looks after them until adoption. */
+  contact: PetContact;
   photo: StaticImageData;
 };
 
+export type PetContact = {
+  name: string;
+  role: "Rescuer" | "Foster parent" | "Volunteer";
+  /** International format, e.g. +94771234567. */
+  phone: string;
+  /** Whether they can be reached on WhatsApp at the same number. */
+  whatsapp: boolean;
+  area: string;
+  /** When they're happy to take calls. */
+  hours: string;
+};
+
 // Sample pets for the first version of the site. Photos are free stock
-// images from Unsplash; replace them with photos of the real rescues.
+// images from Unsplash and the contacts are made up (000 phone numbers);
+// replace them with the real rescues and the people who posted them.
 export const pets: Pet[] = [
   {
     id: "kalu",
@@ -53,6 +68,14 @@ export const pets: Pet[] = [
     goodWith: { kids: true, dogs: true, cats: false },
     idealHome:
       "A family who is home most of the day and can keep up his puppy training.",
+    contact: {
+      name: "Nimali",
+      role: "Foster parent",
+      phone: "+94770000101",
+      whatsapp: true,
+      area: "Colombo 05",
+      hours: "Weekdays after 5pm, weekends any time",
+    },
     photo: kalu,
   },
   {
@@ -73,6 +96,14 @@ export const pets: Pet[] = [
     traits: ["Gentle", "Curious", "Quiet", "Independent"],
     goodWith: { kids: true, dogs: false, cats: true },
     idealHome: "A calm home, ideally with a window she can call her own.",
+    contact: {
+      name: "Kasun",
+      role: "Rescuer",
+      phone: "+94770000102",
+      whatsapp: true,
+      area: "Kandy",
+      hours: "Any day, 9am to 8pm",
+    },
     photo: suddi,
   },
   {
@@ -93,6 +124,14 @@ export const pets: Pet[] = [
     traits: ["Playful", "Smart", "Energetic", "Loves water"],
     goodWith: { kids: true, dogs: true, cats: true },
     idealHome: "An active family with a garden and time for daily walks.",
+    contact: {
+      name: "Dilani",
+      role: "Foster parent",
+      phone: "+94770000103",
+      whatsapp: true,
+      area: "Galle",
+      hours: "Evenings after 6pm",
+    },
     photo: rathu,
   },
   {
@@ -113,6 +152,14 @@ export const pets: Pet[] = [
     traits: ["Affectionate", "Lap cat", "Sweet", "Chatty"],
     goodWith: { kids: true, dogs: true, cats: true },
     idealHome: "Anyone with a warm lap and a little patience while he grows.",
+    contact: {
+      name: "Ruwan",
+      role: "Volunteer",
+      phone: "+94770000104",
+      whatsapp: false,
+      area: "Negombo",
+      hours: "Weekends, 10am to 6pm",
+    },
     photo: puncha,
   },
   {
@@ -133,6 +180,14 @@ export const pets: Pet[] = [
     traits: ["Calm", "Loyal", "Patient", "Easy-going"],
     goodWith: { kids: true, dogs: true, cats: true },
     idealHome: "A family with children who want a gentle, loyal companion.",
+    contact: {
+      name: "Sanduni",
+      role: "Foster parent",
+      phone: "+94770000105",
+      whatsapp: true,
+      area: "Kurunegala",
+      hours: "Any day, 8am to 7pm",
+    },
     photo: lucky,
   },
   {
@@ -153,6 +208,14 @@ export const pets: Pet[] = [
     traits: ["Chatty", "Social", "Playful", "Loves company"],
     goodWith: { kids: true, dogs: false, cats: true },
     idealHome: "A home where someone is around to chat back — or another cat friend.",
+    contact: {
+      name: "Tharindu",
+      role: "Rescuer",
+      phone: "+94770000106",
+      whatsapp: true,
+      area: "Colombo 07",
+      hours: "Weekdays after 6pm",
+    },
     photo: mimi,
   },
   {
@@ -173,6 +236,14 @@ export const pets: Pet[] = [
     traits: ["Sweet", "Sleepy", "Gentle", "Loves belly rubs"],
     goodWith: { kids: true, dogs: true, cats: true },
     idealHome: "A patient family ready for puppy toilet training.",
+    contact: {
+      name: "Chamari",
+      role: "Foster parent",
+      phone: "+94770000107",
+      whatsapp: true,
+      area: "Matara",
+      hours: "Mornings, 8am to 12pm",
+    },
     photo: bubu,
   },
   {
@@ -193,6 +264,14 @@ export const pets: Pet[] = [
     traits: ["Bold", "Adventurous", "Energetic", "Climber"],
     goodWith: { kids: true, dogs: true, cats: true },
     idealHome: "An active home with lots of toys — and a tall scratching post.",
+    contact: {
+      name: "Ishara",
+      role: "Volunteer",
+      phone: "+94770000108",
+      whatsapp: true,
+      area: "Kandy",
+      hours: "Any day, 10am to 9pm",
+    },
     photo: chooty,
   },
 ];
@@ -207,4 +286,13 @@ export function getOtherPets(current: Pet, count = 3): Pet[] {
   const sameKind = others.filter((pet) => pet.kind === current.kind);
   const otherKind = others.filter((pet) => pet.kind !== current.kind);
   return [...sameKind, ...otherKind].slice(0, count);
+}
+
+/** "+94771234567" → "077 123 4567" (Sri Lankan local format). */
+export function formatPhone(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
+  const local = digits.startsWith("94") ? `0${digits.slice(2)}` : digits;
+  return local.length === 10
+    ? `${local.slice(0, 3)} ${local.slice(3, 6)} ${local.slice(6)}`
+    : phone;
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import type { Pet } from "@/data/pets";
 import { PinIcon } from "./icons";
+import { MeetPetButton } from "./MeetPetButton";
 
 export function PetCard({ pet }: { pet: Pet }) {
   const kindLabel = pet.kind === "dog" ? "Puppy" : "Kitten";
@@ -46,12 +47,17 @@ export function PetCard({ pet }: { pet: Pet }) {
           <PinIcon className="h-4 w-4" />
           {pet.location}
         </div>
-        <Link
-          href={`/pets/${pet.id}`}
-          className="mt-1 rounded-full bg-forest px-4.5 py-3.5 text-center text-[15px] font-semibold text-white no-underline transition-colors hover:bg-forest-dark"
-        >
-          Meet {pet.name}
-        </Link>
+        <MeetPetButton
+          pet={{
+            id: pet.id,
+            name: pet.name,
+            kind: pet.kind,
+            location: pet.location,
+            photo: pet.photo,
+            contact: pet.contact,
+          }}
+          className="mt-1 cursor-pointer rounded-full border-0 bg-forest px-4.5 py-3.5 text-center text-[15px] font-semibold text-white transition-colors hover:bg-forest-dark"
+        />
       </div>
     </article>
   );
